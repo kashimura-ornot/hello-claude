@@ -1,0 +1,104 @@
+<!DOCTYPE html> <!-- このファイルがHTML5で書かれていることをブラウザに伝えます -->
+<html lang="ja"> <!-- HTML文書の始まり。lang="ja" は「日本語のページです」という意味です -->
+<head> <!-- head：ページの設定情報を書く場所（画面には直接表示されません） -->
+  <meta charset="UTF-8"> <!-- 文字コードをUTF-8にして、日本語が文字化けしないようにします -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- スマホでも見やすい大きさで表示する設定です -->
+  <title>自己紹介カード</title> <!-- ブラウザのタブに表示されるページのタイトルです -->
+
+  <style> /* ここからCSS（見た目を決めるコード）を書きます */
+    body { /* body：ページ全体に対するスタイルです */
+      margin: 0; /* ページの外側の余白をなくします */
+      min-height: 100vh; /* 高さを画面いっぱい（100%）にします */
+      display: flex; /* 中身を並べる「フレックスボックス」を使います */
+      justify-content: center; /* 中身を横方向の真ん中に置きます */
+      align-items: center; /* 中身を縦方向の真ん中に置きます */
+      background: #0D032E; /* 背景色を落ち着いたベージュからコーポレートカラーに変更します */
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; /* 読みやすい日本語フォントを順番に指定します */
+      color: #333333; /* 文字の色を濃いグレーにします */
+    } /* body のスタイルはここまで */
+
+    .card { /* .card：class="card" がついた要素（カード本体）のスタイルです */
+      width: 320px; /* カードの横幅を320ピクセルにします */
+      padding: 32px 24px; /* カードの内側の余白（上下32px、左右24px）です */
+      background: #ffffff; /* カードの背景を白にします */
+      border-radius: 16px; /* カードの角を丸くします */
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); /* カードの下にうっすら影をつけて浮いて見せます */
+      text-align: center; /* カードの中の文字を中央ぞろえにします */
+    } /* .card のスタイルはここまで */
+
+    .name { /* .name：名前の見出しのスタイルです */
+      margin: 0 0 8px; /* 上0、左右0、下8pxの外側余白をつけます */
+      font-size: 28px; /* 文字の大きさを28ピクセルにします */
+    } /* .name のスタイルはここまで */
+
+    .message { /* .message：ひとことのスタイルです */
+      margin: 0 0 24px; /* 下に24pxの余白をつけて、次の内容と離します */
+      color: #777777; /* 少し薄いグレーにして、名前より控えめにします */
+    } /* .message のスタイルはここまで */
+
+    .likes-title { /* .likes-title：「好きなもの」の小見出しのスタイルです */
+      margin: 0 0 8px; /* 下に8pxの余白をつけます */
+      font-size: 16px; /* 文字の大きさを16ピクセルにします */
+    } /* .likes-title のスタイルはここまで */
+
+    .likes { /* .likes：好きなもののリスト（ul）のスタイルです */
+      list-style: none; /* リストの先頭につく「・」を消します */
+      padding: 0; /* リストの内側の余白をなくします */
+      margin: 0 0 24px; /* 下に24pxの余白をつけます */
+    } /* .likes のスタイルはここまで */
+
+    .likes li { /* .likes の中の li（リストの1項目）のスタイルです */
+      padding: 6px 0; /* 各項目の上下に6pxの余白をつけます */
+      border-bottom: 1px solid #eeeeee; /* 各項目の下に薄い線を引きます */
+    } /* .likes li のスタイルはここまで */
+
+    .button { /* .button：ボタンのスタイルです */
+      padding: 12px 24px; /* ボタンの内側の余白です（押しやすい大きさにします） */
+      font-size: 16px; /* ボタンの文字の大きさです */
+      color: #ffffff; /* ボタンの文字を白にします */
+      background: #d9774b; /* ボタンの背景色をオレンジ系にします */
+      border: none; /* ボタンの枠線を消します */
+      border-radius: 999px; /* 角を大きく丸めて、カプセル型にします */
+      cursor: pointer; /* マウスを乗せたとき、指のマークにします */
+    } /* .button のスタイルはここまで */
+
+    .button:hover { /* :hover：マウスがボタンの上に乗ったときのスタイルです */
+      background: #c0613a; /* 少し濃い色にして「押せる」ことを伝えます */
+    } /* .button:hover のスタイルはここまで */
+
+    .result { /* .result：ボタンを押したあとに出るメッセージのスタイルです */
+      margin: 16px 0 0; /* 上に16pxの余白をつけて、ボタンから離します */
+      min-height: 1.5em; /* 文字がなくても高さを確保し、表示時にカードがガタつかないようにします */
+      font-weight: bold; /* 文字を太字にします */
+      color: #d9774b; /* ボタンと同じオレンジ系の色にします */
+    } /* .result のスタイルはここまで */
+  </style> <!-- CSSはここまでです -->
+</head> <!-- head はここまで -->
+
+<body> <!-- body：ここから下が画面に表示される内容です -->
+  <div class="card"> <!-- カード全体を囲む箱です。class="card" で上のCSSが当たります -->
+    <h1 class="name">柏村 徹</h1> <!-- 名前です（自分の名前に書きかえてください） -->
+    <p class="message">プログラミングを勉強中です！</p> <!-- ひとことです -->
+
+    <h2 class="likes-title">好きなもの</h2> <!-- 「好きなもの」の小見出しです -->
+    <ul class="likes"> <!-- ul：順番のないリストの始まりです -->
+      <li>ラーメン</li> <!-- 好きなもの1つ目です -->
+      <li>犬</li> <!-- 好きなもの2つ目です -->
+      <li>服</li> <!-- 好きなもの3つ目です -->
+      <li>お酒と食事</li> <!-- 好きなもの4つ目です -->
+    </ul> <!-- リストはここまで -->
+
+    <button class="button" id="greet-button">あいさつする</button> <!-- ボタンです。id はJavaScriptから見つけるための名前です -->
+    <p class="result" id="result"></p> <!-- メッセージを表示する場所です。最初は空っぽにしておきます -->
+  </div> <!-- カードはここまで -->
+
+  <script> // ここからJavaScript（動きをつけるコード）を書きます
+    const button = document.getElementById("greet-button"); // id が "greet-button" の要素（ボタン）を探して、button という名前で覚えます
+    const result = document.getElementById("result"); // id が "result" の要素（表示場所）を探して、result という名前で覚えます
+
+    button.addEventListener("click", function () { // ボタンがクリックされたら、{ } の中の処理を実行するように登録します
+      result.textContent = "  仲良くしてください！"; // 表示場所の文字を「よろしくお願いします！」から「仲良くしてください！」に書きかえます
+    }); // クリックされたときの処理はここまで
+  </script> <!-- JavaScriptはここまでです -->
+</body> <!-- body はここまで -->
+</html> <!-- HTML文書はここまでです -->
